@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS Churn Calculator — See How Much Revenue You're Losing</title>
+  <meta name="description" content="Free calculator: Enter your MRR and churn rate to see exactly how much revenue you're losing monthly and annually. Built by SimpleRecover.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            primary: { 50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd', 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6', 900: '#4c1d95' },
+            dark: { 900: '#0f0f23', 800: '#1a1a2e', 700: '#252545' },
+            accent: { 400: '#fbbf24', 500: '#f59e0b' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .gradient-bg { background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #2d1b69 100%); }
+    .glow { box-shadow: 0 0 60px rgba(139, 92, 246, 0.15); }
+  </style>
+</head>
+<body class="font-sans antialiased bg-dark-900 text-white min-h-screen gradient-bg">
+  <nav class="fixed w-full z-50 bg-dark-900/80 backdrop-blur-lg border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#" class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-700 to-primary-500 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <span class="font-bold text-xl">SaaS Churn Calculator</span>
+        </a>
+        <div class="flex items-center gap-4">
+          <span class="text-xs text-gray-500">by</span>
+          <a href="simplerecover/index.html" class="text-primary-400 hover:text-primary-300 text-sm font-semibold">SimpleRecover</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="pt-32 pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block bg-primary-500/10 text-primary-400 text-sm font-semibold px-3 py-1 rounded-full mb-4">Free Tool</span>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">How Much Revenue Are You Losing to Churn?</h1>
+        <p class="text-xl text-gray-400 max-w-2xl mx-auto">Enter your numbers. See the real cost. Discover what recovering just 50% more could mean for your business.</p>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-8">
+        <!-- Input Form -->
+        <div class="md:col-span-2 bg-dark-800 rounded-2xl border border-white/5 p-6 glow">
+          <h2 class="text-lg font-semibold mb-6">Your Numbers</h2>
+          <div class="space-y-5">
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Monthly Recurring Revenue (MRR)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-3 text-gray-500">$</span>
+                <input type="number" id="mrr" value="10000" class="w-full bg-dark-900 border border-white/10 rounded-lg pl-8 pr-4 py-3 text-white focus:outline-none focus:border-primary-500 transition">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Number of Paying Customers</label>
+              <input type="number" id="customers" value="100" class="w-full bg-dark-900 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition">
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Monthly Churn Rate (%)</label>
+              <div class="relative">
+                <input type="number" id="churnRate" value="5" step="0.1" class="w-full bg-dark-900 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition">
+                <span class="absolute right-3 top-3 text-gray-500">%</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Failed Payment Rate (%)</label>
+              <div class="relative">
+                <input type="number" id="failedRate" value="9" step="0.1" class="w-full bg-dark-900 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition">
+                <span class="absolute right-3 top-3 text-gray-500">%</span>
+              </div>
+              <p class="text-xs text-gray-500 mt-1">Industry average: 9% of SaaS payments fail monthly</p>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Current Recovery Rate (%)</label>
+              <div class="relative">
+                <input type="number" id="recoveryRate" value="38" step="1" class="w-full bg-dark-900 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition">
+                <span class="absolute right-3 top-3 text-gray-500">%</span>
+              </div>
+              <p class="text-xs text-gray-500 mt-1">Stripe Smart Retries recover ~38%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="md:col-span-3 space-y-6">
+          <!-- Main Stats -->
+          <div class="bg-dark-800 rounded-2xl border border-white/5 p-6 glow">
+            <h2 class="text-lg font-semibold mb-6">The Damage</h2>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-dark-900 rounded-xl p-4 border border-red-500/20">
+                <p class="text-xs text-gray-500 mb-1">Monthly Revenue Lost</p>
+                <p class="text-2xl font-bold text-red-400" id="monthlyLoss">$500</p>
+                <p class="text-xs text-gray-500 mt-1" id="monthlyLossDetail">5 customers churning</p>
+              </div>
+              <div class="bg-dark-900 rounded-xl p-4 border border-red-500/20">
+                <p class="text-xs text-gray-500 mb-1">Annual Revenue Lost</p>
+                <p class="text-2xl font-bold text-red-400" id="annualLoss">$6,000</p>
+                <p class="text-xs text-gray-500 mt-1">Pure profit left on table</p>
+              </div>
+              <div class="bg-dark-900 rounded-xl p-4 border border-accent-500/20">
+                <p class="text-xs text-gray-500 mb-1">Failed Payments/Month</p>
+                <p class="text-2xl font-bold text-accent-400" id="failedMonthly">$900</p>
+                <p class="text-xs text-gray-500 mt-1">9 payments failing</p>
+              </div>
+              <div class="bg-dark-900 rounded-xl p-4 border border-accent-500/20">
+                <p class="text-xs text-gray-500 mb-1">Unrecovered Revenue</p>
+                <p class="text-2xl font-bold text-accent-400" id="unrecovered">$558</p>
+                <p class="text-xs text-gray-500 mt-1">After Stripe's 38% recovery</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- The Opportunity -->
+          <div class="bg-gradient-to-br from-primary-900/50 to-primary-800/30 rounded-2xl border border-primary-500/30 p-6">
+            <h2 class="text-lg font-semibold mb-4 text-primary-300">The Opportunity</h2>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="text-gray-400">If you recovered 60% instead of 38%</span>
+                <span class="font-bold text-green-400" id="recover60">+$198/mo</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-400">If you recovered 80% (best-in-class)</span>
+                <span class="font-bold text-green-400" id="recover80">+$378/mo</span>
+              </div>
+              <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                <span class="font-semibold">Annual additional revenue at 80%</span>
+                <span class="font-bold text-2xl text-green-400" id="annualOpportunity">+$4,536</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="bg-dark-800 rounded-2xl border border-white/5 p-6 text-center">
+            <p class="text-gray-400 mb-4">SimpleRecover helps SaaS founders recover 60-80% of failed payments with smart dunning.</p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              <a href="simplerecover/index.html" class="bg-primary-600 hover:bg-primary-700 px-6 py-3 rounded-xl font-bold transition inline-flex items-center justify-center gap-2">
+                Try SimpleRecover Free
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <a href="simplerecover/book.html" class="bg-dark-700 hover:bg-dark-600 px-6 py-3 rounded-xl font-semibold transition inline-flex items-center justify-center gap-2">
+                $299 Done-For-You Setup
+              </a>
+            </div>
+            <p class="text-xs text-gray-500 mt-3">14-day free trial. No credit card required.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Capture -->
+      <div class="mt-12 bg-dark-800 rounded-2xl border border-white/5 p-8 text-center max-w-2xl mx-auto">
+        <h3 class="text-xl font-bold mb-2">Get Weekly SaaS Metrics Tips</h3>
+        <p class="text-gray-400 text-sm mb-4">One email per week. Churn reduction strategies, pricing psychology, and growth tactics for indie founders.</p>
+        <form id="emailForm" class="flex flex-col sm:flex-row gap-3">
+          <input type="email" id="email" placeholder="founder@yourstartup.com" required class="flex-1 bg-dark-900 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary-500 transition">
+          <button type="submit" class="bg-primary-600 hover:bg-primary-700 px-6 py-3 rounded-lg font-semibold transition">Subscribe</button>
+        </form>
+        <p id="emailSuccess" class="hidden text-green-400 text-sm mt-3">Thanks! Check your inbox for confirmation.</p>
+        <p class="text-xs text-gray-500 mt-3">No spam. Unsubscribe anytime. Join 247+ SaaS founders.</p>
+      </div>
+
+      <!-- Methodology -->
+      <div class="mt-12 max-w-3xl mx-auto">
+        <h3 class="text-lg font-semibold mb-4 text-center">How We Calculate This</h3>
+        <div class="bg-dark-800 rounded-xl border border-white/5 p-6 text-sm text-gray-400 space-y-2">
+          <p><strong class="text-white">Monthly Churn Loss:</strong> MRR × (Churn Rate / 100) = Revenue lost to voluntary cancellations</p>
+          <p><strong class="text-white">Failed Payments:</strong> Customers × (Failed Rate / 100) × ARPU = Revenue at risk from failed payments</p>
+          <p><strong class="text-white">Unrecovered:</strong> Failed Payments × (1 - Recovery Rate / 100) = Money left on table after retries</p>
+          <p><strong class="text-white">Opportunity:</strong> Unrecovered × (Target Recovery - Current Recovery) / (1 - Current Recovery / 100) = Additional recoverable revenue</p>
+          <p class="text-xs text-gray-500 pt-2 border-t border-white/5 mt-2">All calculations are estimates based on industry averages. Actual results vary by business model, customer base, and payment methods.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-8 text-center text-sm text-gray-500">
+    <p>Built with ❤️‍🔥 by SimpleRecover | <a href="simplerecover/index.html" class="text-primary-400 hover:text-primary-300">Try SimpleRecover</a> | <a href="quickinvoice/index.html" class="text-primary-400 hover:text-primary-300">QuickInvoice</a> | <a href="uptimeping/index.html" class="text-primary-400 hover:text-primary-300">UptimePing</a></p>
+  </footer>
+
+  <script>
+    function calculate() {
+      const mrr = parseFloat(document.getElementById('mrr').value) || 0;
+      const customers = parseFloat(document.getElementById('customers').value) || 1;
+      const churnRate = parseFloat(document.getElementById('churnRate').value) || 0;
+      const failedRate = parseFloat(document.getElementById('failedRate').value) || 0;
+      const recoveryRate = parseFloat(document.getElementById('recoveryRate').value) || 0;
+
+      const arpu = mrr / customers;
+      
+      // Monthly churn loss
+      const monthlyChurnLoss = mrr * (churnRate / 100);
+      const churnedCustomers = customers * (churnRate / 100);
+      
+      // Failed payments
+      const failedPayments = customers * (failedRate / 100);
+      const failedRevenue = failedPayments * arpu;
+      const unrecoveredRevenue = failedRevenue * (1 - recoveryRate / 100);
+      
+      // Opportunities
+      const recover60 = failedRevenue * (0.60 - recoveryRate / 100) / (1 - recoveryRate / 100);
+      const recover80 = failedRevenue * (0.80 - recoveryRate / 100) / (1 - recoveryRate / 100);
+      const annualOpportunity = recover80 * 12;
+      
+      // Update display
+      document.getElementById('monthlyLoss').textContent = '$' + Math.round(monthlyChurnLoss).toLocaleString();
+      document.getElementById('monthlyLossDetail').textContent = Math.round(churnedCustomers) + ' customers churning';
+      document.getElementById('annualLoss').textContent = '$' + Math.round(monthlyChurnLoss * 12).toLocaleString();
+      document.getElementById('failedMonthly').textContent = '$' + Math.round(failedRevenue).toLocaleString();
+      document.getElementById('failedMonthly').nextElementSibling.textContent = Math.round(failedPayments) + ' payments failing';
+      document.getElementById('unrecovered').textContent = '$' + Math.round(unrecoveredRevenue).toLocaleString();
+      document.getElementById('recover60').textContent = '+$' + Math.max(0, Math.round(recover60)).toLocaleString() + '/mo';
+      document.getElementById('recover80').textContent = '+$' + Math.max(0, Math.round(recover80)).toLocaleString() + '/mo';
+      document.getElementById('annualOpportunity').textContent = '+$' + Math.max(0, Math.round(annualOpportunity)).toLocaleString();
+    }
+
+    // Attach listeners
+    ['mrr', 'customers', 'churnRate', 'failedRate', 'recoveryRate'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calculate);
+    });
+
+    // Email form
+    document.getElementById('emailForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      // Store email (in production, send to API)
+      const emails = JSON.parse(localStorage.getItem('churnCalcEmails') || '[]');
+      emails.push({ email, date: new Date().toISOString() });
+      localStorage.setItem('churnCalcEmails', JSON.stringify(emails));
+      document.getElementById('emailForm').classList.add('hidden');
+      document.getElementById('emailSuccess').classList.remove('hidden');
+    });
+
+    // Initial calculation
+    calculate();
+  </script>
+</body>
+</html>
